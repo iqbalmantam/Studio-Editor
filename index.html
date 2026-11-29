@@ -776,6 +776,46 @@ html.cc-web:not(:has(#tl[data-sel="1"],#otl[data-sel="1"],#ttl[data-sel="1"])) .
  #hnew,#hres,#home .fg button{transition:transform .15s ease-out}
  #hnew:active,#hres:not(.off):active,#home .fg button:active{transform:scale(.96)}
 }
+
+/* ===== m46 beranda: panggung proyek (bingkai rasio + garis waktu) ===== */
+@font-face{font-family:'Archivo MSE';src:url('./vendor/archivo-var.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+#home{--ember:#ff7a50;--stage:#151619;--edge:#34363c}
+html.cc-light #home{--ember:#c2410c;--stage:#f6f7f9;--edge:#c9ced6}
+#home::before{display:none}
+#home #hv1 .hero{display:grid;grid-template-columns:52px 1fr;column-gap:14px;align-items:center;text-align:left;padding:2px 0 0;margin:0 auto 16px;width:100%;max-width:980px}
+#home #hv1 .hero .badge{grid-row:1/3;width:52px;height:52px;margin:0}
+#home #hv1 .hero h2{margin:0;font-family:'Archivo MSE',system-ui,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(19px,5.4vw,34px);line-height:1.1;letter-spacing:-.01em}
+#home #hv1 .hero h2 br{display:none}
+#home #hv1 .hero p{margin:4px 0 0;font-size:14px;line-height:1.4}
+#home #hv1>#m46{order:1}
+#m46{position:relative;box-sizing:border-box;width:100%;max-width:980px;margin:0 auto 14px;padding:18px 14px 0;background:var(--stage);border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+#m46 .fr{display:flex;justify-content:center;align-items:flex-end;gap:clamp(12px,4vw,44px)}
+#m46 .fr button{display:grid;justify-items:center;gap:3px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:8px}
+#m46 .fr i{display:grid;place-items:center;height:clamp(56px,20vw,84px);aspect-ratio:var(--r);margin-bottom:5px;box-sizing:border-box;border:2px solid var(--edge);border-radius:6px;font:600 22px/1 system-ui,sans-serif;font-style:normal;color:#8b8d95;transition:border-color .15s,background-color .15s,color .15s}
+#m46 .fr button:hover i,#m46 .fr button:focus-visible i{border-color:#2de3e8;background:rgba(45,227,232,.12);color:#2de3e8}
+html.cc-light #m46 .fr button:hover i,html.cc-light #m46 .fr button:focus-visible i{border-color:#0a7f9b;color:#0a7f9b}
+#m46 .fr b{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+#m46 .fr small{font-size:12px;opacity:.72}
+#home #m46 .hrow{display:flex;justify-content:center;gap:10px;margin:16px auto 6px;max-width:560px}
+#home #m46 .hrow button{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;flex:1;min-height:52px;border-radius:12px;padding:0 16px}
+#home #m46 .hrow .np{flex:1.6;min-height:52px}
+#home #m46 .hrow i{width:auto;height:auto;background:none;color:inherit;font-size:20px}
+#home #m46 .hrow .rc{border:1px solid var(--edge);background:transparent}
+#home #m46 .hrow .rc.off{display:none}
+#m46 .tip{display:none;margin:0 0 4px;text-align:center;font-size:12.5px;opacity:.7}
+#m46 .rl{position:relative;height:22px;margin:8px -14px 0;border-top:1px solid var(--edge);background:repeating-linear-gradient(90deg,var(--edge) 0 1px,transparent 1px 50px) 0 0/100% 11px no-repeat,repeating-linear-gradient(90deg,var(--edge) 0 1px,transparent 1px 10px) 0 0/100% 5px no-repeat}
+#m46 .ph46{position:absolute;top:0;bottom:0;left:0;width:100%;pointer-events:none;transform:translateX(var(--x,12%));transition:transform .12s linear}
+#m46 .ph46::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ember)}
+#m46 .ph46::after{content:'';position:absolute;left:-5px;top:0;border:5px solid transparent;border-top:7px solid var(--ember);border-bottom:0}
+#m46.over{border-color:#2de3e8;box-shadow:0 0 0 2px #2de3e8 inset}
+@media(pointer:fine){#m46 .tip{display:block}}
+@media(min-width:900px){
+ #m46{padding-top:26px}
+ #m46 .fr i{height:112px}
+ #home #hv1>.fg{background:transparent;padding:6px 0}
+ html.cc-light #home #hv1>.fg{background:transparent}
+}
+@media(prefers-reduced-motion:reduce){#m46 .ph46,#m46 .fr i{transition:none}}
 </style></head><body><div class="w">
 <div class="hd"><button class="b" id="hm" title="Beranda" aria-label="Beranda">🏠</button><span class="hd-logo" title="Mantam Studio"></span><h1>Mantam Studio Editor</h1></div>
 <div class="hd"><button class="b" id="un" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button class="b" id="re" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button><select id="ff" title="Format ekspor"><option value="auto">Auto</option><option value="mp4">MP4</option><option value="webm">WebM</option></select><select id="q" title="Kualitas ekspor"><option value="4000000">Standar</option><option value="8000000">Tinggi</option><option value="2000000">Hemat</option><option value="1000000">Kecil</option><option value="auto">Otomatis (ikuti file asli)</option><option value="16000000">Maksimal</option></select><button class="b p" id="ex">Ekspor</button></div>
@@ -862,7 +902,7 @@ html.cc-web:not(:has(#tl[data-sel="1"],#otl[data-sel="1"],#ttl[data-sel="1"])) .
 <div id="home" class="on">
 <div class="hc">
 <div class="hv on" id="hv1">
-<div class="hero"><div class="badge" role="img" aria-label="Red Phoenix Logo"></div><h2>Mantam Studio <br>Editor</h2><p>Edit video langsung dari browser · cepat &amp; ringan</p></div>
+<div class="hero"><div class="badge" role="img" aria-label="Red Phoenix Logo"></div><h2>Mantam Studio <br>Editor</h2><p>Pilih ukuran video, lalu masukkan klipmu.</p></div>
 <div class="fg">
 <button data-go="t1"><i>✂️</i>Potong Video</button>
 <button data-go="t2"><i>💬</i>Auto-caption</button>
@@ -875,7 +915,7 @@ html.cc-web:not(:has(#tl[data-sel="1"],#otl[data-sel="1"],#ttl[data-sel="1"])) .
 <button data-go="t5"><i>◆</i>Keyframe</button><button data-go="t4"><i>🟩</i>Green Screen</button><button data-go="t5"><i>🎭</i>Mask</button><button data-go="t1"><i>〰</i>Speed Ramp</button><button data-go="t2"><i>🔤</i>Animasi Teks</button><button data-go="t5"><i>🔄</i>Putar &amp; Opasitas</button>
 <button id="hmore"><i>⋯</i>Lainnya</button>
 </div>
-<div class="hrow"><button class="np" id="hnew"><i>＋</i><b>Proyek Baru</b></button><button class="rc" id="hres"><i>▶</i><b>Lanjutkan</b></button></div>
+<section id="m46" aria-label="Mulai proyek"><div class="fr"><button type="button" data-r="0" aria-label="Proyek baru 9:16, Reels, TikTok"><i style="--r:9/16" aria-hidden="true">+</i><b>9:16</b><small>Reels, TikTok</small></button><button type="button" data-r="2" aria-label="Proyek baru 1:1, Instagram"><i style="--r:1/1" aria-hidden="true">+</i><b>1:1</b><small>Instagram</small></button><button type="button" data-r="1" aria-label="Proyek baru 16:9, YouTube"><i style="--r:16/9" aria-hidden="true">+</i><b>16:9</b><small>YouTube</small></button></div><div class="hrow"><button class="np" id="hnew"><i>＋</i><b>Proyek Baru</b></button><button class="rc" id="hres"><i>▶</i><b>Lanjutkan</b></button></div><p class="tip">Atau seret video dan foto ke jendela ini.</p><div class="rl" aria-hidden="true"><span class="ph46"></span></div></section>
 <div class="hs">Proyek terakhir</div>
 <div class="th" id="hth"></div>
 <details class="hg"><summary>📖 Cara pakai singkat</summary>
@@ -3348,6 +3388,17 @@ const m=document.getElementById('msg');if(m)new MutationObserver(()=>{m.title=m.
 // Pisah Audio dibedakan dari Musik
 const f=[...document.querySelectorAll('#hv1 .fg button')].find(b=>b.textContent.includes('Pisah Audio')),i=f&&f.querySelector('i');
 if(i&&i.querySelector('svg'))i.querySelector('svg').innerHTML='<path d="M3 10v4M7 6v12M11 9v6M15 4v7M19 8v3M14 17h7M18 14l3 3-3 3"/>';
+})();
+</script>
+<script id="cc-m46-panggung-proyek">
+(()=>{
+const st=document.getElementById('m46');if(!st)return;const ph=st.querySelector('.ph46');
+st.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const p=document.querySelector('.pc[data-p="'+b.dataset.r+'"]');if(p)p.click()});
+// playhead mengikuti penunjuk atau file yang sedang diseret
+const move=e=>{const r=st.getBoundingClientRect();ph.style.setProperty('--x',Math.max(1,Math.min(99,(e.clientX-r.left)/r.width*100))+'%')};
+st.addEventListener('pointermove',move);st.addEventListener('dragover',e=>{move(e);st.classList.add('over')});
+st.addEventListener('dragleave',e=>{if(!st.contains(e.relatedTarget))st.classList.remove('over')});
+addEventListener('drop',()=>st.classList.remove('over'),true);addEventListener('dragend',()=>st.classList.remove('over'),true);
 })();
 </script>
 </body></html>
