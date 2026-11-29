@@ -753,6 +753,29 @@ html.cc-web.cc-light #cc-rail>button.on{background:linear-gradient(145deg,#cfe6f
 html.cc-web:not(:has(#tl[data-sel="1"],#otl[data-sel="1"],#ttl[data-sel="1"])) .w{grid-template-columns:72px minmax(300px,24%) minmax(0,1fr)}
 html.cc-web:not(:has(#tl[data-sel="1"],#otl[data-sel="1"],#ttl[data-sel="1"])) .w>.hd:nth-child(2){grid-column:3/-1;justify-self:end}
 html.cc-web:not(:has(#tl[data-sel="1"],#otl[data-sel="1"],#ttl[data-sel="1"])) .w>#cc-right{display:none}}
+
+/* ===== m45 poles UI: beranda desktop, ikon ubin, area sentuh, keterbacaan ===== */
+@media(min-width:900px){
+ #home #hv1.on{display:flex;flex-direction:column}
+ #home #hv1>*{order:3;width:100%;flex:none}
+ #home #hv1>.hero{order:0;margin:4px auto 18px}
+ #home #hv1>.hrow{order:1}
+ #home #hv1>.fg{order:2}
+ #home #hv1 .hero .badge{margin-bottom:8px}
+ #home #hv1 .hero h2{font-size:32px}
+ #home #hv1 .hero h2 br{display:none}
+}
+.cc-ei svg{display:block;width:22px;height:22px}
+.cc-t em{font-size:11px}
+.cc-t-card .cc-new{font-size:10px}
+@media(pointer:coarse){
+ :where(#cc-theme,#cc-res,#ex,#cc-fs,#cc-fb,#cc-ff,#un,#re){position:relative}
+ #cc-theme::after,#cc-res::after,#ex::after,#cc-fs::after,#cc-fb::after,#cc-ff::after,#un::after,#re::after,.cc-sq::after{content:'';position:absolute;inset:-6px -4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #hnew,#hres,#home .fg button{transition:transform .15s ease-out}
+ #hnew:active,#hres:not(.off):active,#home .fg button:active{transform:scale(.96)}
+}
 </style></head><body><div class="w">
 <div class="hd"><button class="b" id="hm" title="Beranda" aria-label="Beranda">🏠</button><span class="hd-logo" title="Mantam Studio"></span><h1>Mantam Studio Editor</h1></div>
 <div class="hd"><button class="b" id="un" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button class="b" id="re" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button><select id="ff" title="Format ekspor"><option value="auto">Auto</option><option value="mp4">MP4</option><option value="webm">WebM</option></select><select id="q" title="Kualitas ekspor"><option value="4000000">Standar</option><option value="8000000">Tinggi</option><option value="2000000">Hemat</option><option value="1000000">Kecil</option><option value="auto">Otomatis (ikuti file asli)</option><option value="16000000">Maksimal</option></select><button class="b p" id="ex">Ekspor</button></div>
@@ -839,7 +862,7 @@ html.cc-web:not(:has(#tl[data-sel="1"],#otl[data-sel="1"],#ttl[data-sel="1"])) .
 <div id="home" class="on">
 <div class="hc">
 <div class="hv on" id="hv1">
-<div class="hero"><div class="badge" role="img" aria-label="Red Phoenix Logo"></div><h2>Mantam Studio<br>Editor</h2><p>Edit video langsung dari browser · cepat &amp; ringan</p></div>
+<div class="hero"><div class="badge" role="img" aria-label="Red Phoenix Logo"></div><h2>Mantam Studio <br>Editor</h2><p>Edit video langsung dari browser · cepat &amp; ringan</p></div>
 <div class="fg">
 <button data-go="t1"><i>✂️</i>Potong Video</button>
 <button data-go="t2"><i>💬</i>Auto-caption</button>
@@ -2216,7 +2239,7 @@ ab.innerHTML='<i><svg viewBox="0 0 24 24" width="26" height="26" fill="none" str
 ab.onclick=()=>{fg.classList.toggle('cc-all');ab.querySelector('span').textContent=fg.classList.contains('cc-all')?'Sedikit':'Semua alat'};fg.append(ab)}
 // petunjuk sekali saja setelah klip pertama masuk
 let tip=false;try{tip=!!localStorage.getItem('cc_tip')}catch{}
-const tl=$('#tl');if(tl&&!tip)new MutationObserver(()=>{if(tip||!tl.querySelector('.sg'))return;tip=true;try{localStorage.setItem('cc_tip','1')}catch{}try{msg('Tips: ketuk klip di timeline untuk membuka alat edit (Split, Crop, Kecepatan, dan lainnya).')}catch{}}).observe(tl,{childList:true});
+const tl=$('#tl');if(tl&&!tip)new MutationObserver(()=>{if(tip||!tl.querySelector('.sg'))return;tip=true;try{localStorage.setItem('cc_tip','1')}catch{}try{msg(matchMedia('(pointer:fine)').matches?'Tips: klik klip untuk mengedit':'Tips: ketuk klip di timeline untuk membuka alat edit (Split, Crop, Kecepatan, dan lainnya).')}catch{}}).observe(tl,{childList:true});
 })();
 </script>
 <script id="cc-m21-timeline-hp-playhead">
@@ -2558,7 +2581,8 @@ return live.call(this,auto)};
 </script>
 <script id="cc-m25-ubin-ikon-desktop">
 /* Desktop: ubin ikon (panel kiri/kanan), kisi pratinjau Filter dan Transisi, tombol Text to audio */
-(()=>{const re=/^([^\p{L}\p{N}\s]\uFE0F?|Aa)\s+(\S[\s\S]*)$/u;const tile=b=>{if(b.querySelector('.cc-ei')||b.children.length)return;const m=re.exec(b.textContent.trim());if(!m)return;b.textContent='';const i=document.createElement('span');i.className='cc-ei';i.textContent=m[1];const t=document.createElement('span');t.textContent=m[2];b.append(i,t)};
+(()=>{const IK={"🎵": "<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"17\" cy=\"16\" r=\"3\"/>", "🎶": "<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"17\" cy=\"16\" r=\"3\"/>", "✂": "<circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M8.5 8L20 19M8.5 16L20 5\"/>", "🗑": "<path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/>", "🖼": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"1.5\"/><path d=\"M4 18l5-5 4 4 3-3 4 4\"/>", "🟩": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\" stroke-dasharray=\"3 3\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><path d=\"M7 18c1-4 9-4 10 0\"/>", "🎙": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/>", "🎤": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/>", "⚡": "<path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/>", "↺": "<path d=\"M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5\"/>", "⟲": "<path d=\"M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5\"/>", "↻": "<path d=\"M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5\"/>", "⬇": "<path d=\"M12 4v12M7 11l5 5 5-5M5 20h14\"/>", "⤓": "<path d=\"M12 4v12M7 11l5 5 5-5M5 20h14\"/>", "↧": "<path d=\"M12 4v12M7 11l5 5 5-5M5 20h14\"/>", "📥": "<path d=\"M12 4v12M7 11l5 5 5-5M5 20h14\"/>", "⬆": "<path d=\"M12 16V4M7 9l5-5 5 5M5 20h14\"/>", "📤": "<path d=\"M12 16V4M7 9l5-5 5 5M5 20h14\"/>", "🎨": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"8\" cy=\"10\" r=\"1\"/><circle cx=\"12\" cy=\"7.5\" r=\"1\"/><circle cx=\"16\" cy=\"10\" r=\"1\"/><path d=\"M12 21c-2-3 2-5 4-4\"/>", "◆": "<path d=\"M12 3l9 9-9 9-9-9z\"/>", "⧉": "<rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M16 8V4H4v12h4\"/>", "🎯": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/>", "🧲": "<path d=\"M5 4v8a7 7 0 0 0 14 0V4h-4v8a3 3 0 0 1-6 0V4zM5 8h4M15 8h4\"/>", "◀": "<path d=\"M15 5l-7 7 7 7\"/>", "▶": "<path d=\"M7 5l12 7-12 7z\"/>", "▲": "<path d=\"M5 15l7-7 7 7\"/>", "▼": "<path d=\"M5 9l7 7 7-7\"/>", "⇤": "<path d=\"M4 4v16M20 12H8M13 7l-5 5 5 5\"/>", "⇥": "<path d=\"M20 4v16M4 12h12M11 7l5 5-5 5\"/>", "🔊": "<path d=\"M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11\"/>", "〰": "<path d=\"M3 12c3-9 6-9 9 0s6 9 9 0\"/>", "💬": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 9h8M8 12h5\"/>", "🧠": "<path d=\"M4 20L15 9M17 3v4M15 5h4M19 11v4M17 13h4M8 4v3M6.5 5.5h3\"/>", "🪄": "<path d=\"M4 20L15 9M17 3v4M15 5h4M19 11v4M17 13h4M8 4v3M6.5 5.5h3\"/>", "🎞": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4\"/>", "🎚": "<path d=\"M5 4v16M12 4v16M19 4v16M3 9h4M10 15h4M17 8h4\"/>", "🛠": "<path d=\"M5 4v16M12 4v16M19 4v16M3 9h4M10 15h4M17 8h4\"/>", "▦": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M12 4v16M4 12h16\"/>", "💧": "<path d=\"M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z\"/>", "✕": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "📂": "<path d=\"M3 6h6l2 2h10v11H3z\"/>", "📲": "<rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"2\"/><path d=\"M12 8v7M9 12l3 3 3-3\"/>", "⏪": "<path d=\"M11 6l-8 6 8 6zM21 6l-8 6 8 6z\"/>", "🎥": "<rect x=\"3\" y=\"6\" width=\"13\" height=\"12\" rx=\"2\"/><path d=\"M16 10l5-3v10l-5-3\"/>", "🤫": "<path d=\"M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6\"/>", "☑": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 12l3 3 5-6\"/>", "❄": "<path d=\"M12 3v18M4 7.5l16 9M20 7.5l-16 9\"/>", "⏱": "<circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l3 2M9 2h6\"/>", "😀": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 14c2 3 6 3 8 0M9 9h.01M15 9h.01\"/>", "⛶": "<path d=\"M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5\"/>", "⇋": "<path d=\"M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4\"/>", "💾": "<path d=\"M5 4h11l4 4v12H4V4zM8 4v5h7V4M8 20v-6h8v6\"/>", "📸": "<path d=\"M4 8h4l2-3h4l2 3h4v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>", "📖": "<path d=\"M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zM12 6v14\"/>", "🔒": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "⏹": "<rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"/>", "🗣": "<circle cx=\"9\" cy=\"8\" r=\"4\"/><path d=\"M3 21c0-8 12-8 12 0M17 7a5 5 0 0 1 0 6M20 5a9 9 0 0 1 0 10\"/>", "⭐": "<path d=\"M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.2L6.4 20l1.3-6.2L3 9.5l6.3-.7z\"/>", "🔤": "<path d=\"M5 6V4h14v2M12 4v16M9 20h6\"/>"};
+const re=/^([^\p{L}\p{N}\s]\uFE0F?|Aa)\s+(\S[\s\S]*)$/u;const tile=b=>{if(b.querySelector('.cc-ei')||b.children.length)return;const m=re.exec(b.textContent.trim());if(!m)return;b.textContent='';const i=document.createElement('span');i.className='cc-ei';i.setAttribute('aria-hidden','true');const k=IK[m[1].replace('\uFE0F','')];if(k)i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+k+'</svg>';else i.textContent=m[1];const t=document.createElement('span');t.textContent=m[2];b.append(i,t)};
 const watch=(el,sel)=>{if(!el)return;let q=0;const run=()=>{q=0;el.querySelectorAll(sel).forEach(tile)};new MutationObserver(()=>{if(!q)q=requestAnimationFrame(run)}).observe(el,{childList:true,subtree:true,characterData:true});run()};
 watch(document.getElementById('pn'),'.g>button.b,.chips>button.chip');watch(document.getElementById('cc-right'),'.g>button.b');
 const grid=(id,flt)=>{const s=document.getElementById(id);if(!s)return;let g=null;const paint=()=>{if(g)[...g.children].forEach(c=>c.classList.toggle('on',c.dataset.v===s.value))};const build=()=>{if(g)g.remove();g=document.createElement('div');g.className='cc-gr';[...s.options].forEach(o=>{const c=document.createElement('button');c.type='button';c.className='cc-tl';c.dataset.v=o.value;const w=document.createElement('span');w.className='cc-sw'+(flt?'':' t');if(flt&&o.value!=='none')w.style.filter=o.value;const l=document.createElement('span');l.textContent=o.textContent.replace(/^(Filter|Transisi): /,'');c.append(w,l);c.onclick=()=>{s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));paint()};g.append(c)});s.after(g);paint()};build();s.addEventListener('change',paint);new MutationObserver(build).observe(s,{childList:true})};
@@ -3313,6 +3337,17 @@ function open(){ccAct.openSheet('Brand kit',b=>{
   w.append(au);b.append(w)})}
 ccAct.openBrand=open;$('#brd').onclick=open;
 (async()=>{try{const v=await kv('get',KEY);if(v){B=Object.assign(B,v);if(B.font)if(await regFont(B.font.slice(0),B.fn)){draw()}}}catch{}})();
+})();
+</script>
+<script id="cc-m45-poles-ui">
+(()=>{
+// label untuk tombol ikon & teks status lengkap saat terpotong
+const lab=(s,t)=>document.querySelectorAll(s).forEach((b,i)=>{const v=t[i];if(v){b.setAttribute('aria-label',v);b.title=v}});
+lab('button.cc-sq',['Tambah audio','Tambah teks']);
+const m=document.getElementById('msg');if(m)new MutationObserver(()=>{m.title=m.textContent}).observe(m,{childList:true,characterData:true,subtree:true});
+// Pisah Audio dibedakan dari Musik
+const f=[...document.querySelectorAll('#hv1 .fg button')].find(b=>b.textContent.includes('Pisah Audio')),i=f&&f.querySelector('i');
+if(i&&i.querySelector('svg'))i.querySelector('svg').innerHTML='<path d="M3 10v4M7 6v12M11 9v6M15 4v7M19 8v3M14 17h7M18 14l3 3-3 3"/>';
 })();
 </script>
 </body></html>
