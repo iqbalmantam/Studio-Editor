@@ -526,7 +526,7 @@ html.cc-web #tl[data-sel="1"] .sg.on,html.cc-web #otl[data-sel="1"] .vb.on,html.
 #cc-sheet .cc-rt.on b{font-weight:600}
 /* ===== m20c beranda HP ===== */
 #home .cc-allbtn{display:none}
-@media(max-width:899px){#home #hv1{display:flex;flex-direction:column}
+@media(max-width:899px){#home #hv1.on{display:flex;flex-direction:column}
  #home #hv1>*{order:3}
  #home #hv1>.hero{order:0}#home #hv1>.hrow{order:1}#home #hv1>.fg{order:2}
  #home .fg{grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 6px;margin-top:4px}
@@ -836,6 +836,40 @@ html.cc-light #m46 .fr button:hover i,html.cc-light #m46 .fr button:focus-visibl
 #xdlg [hidden]{display:none!important}
 html.cc-light #xdlg{background:#fff;color:#1b1d21;border-color:#c9ced6;--ember:#c2410c;--track:#c9ced6;--sub:#4b5563}
 @media(prefers-reduced-motion:reduce){#xdlg .xbar i,#xdlg .xbar span{transition:none}}
+
+/* ===== m48 daftar proyek ===== */
+#home{--pl-edge:#34363c;--pl-sub:#a9a9b2;--pl-card:#151619}
+html.cc-light #home{--pl-edge:#d5d9df;--pl-sub:#4b5563;--pl-card:#fff}
+#home #hth,#home #hdr{display:block;overflow:visible;background:none;padding:0;height:auto}
+#home #hv1>#hth{width:100%;max-width:980px;margin:0 auto}
+.pl{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.pl li{display:flex;align-items:stretch;min-width:0;background:var(--pl-card);border:1px solid var(--pl-edge);border-radius:12px}
+.pl button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.pl .po{flex:1;display:flex;align-items:center;gap:12px;min-width:0;padding:8px;text-align:left;border-radius:12px}
+.pl .pth{flex:none;display:grid;place-items:center;width:64px;height:64px}
+.pl .pth i{display:block;max-width:64px;max-height:64px;border-radius:6px;background:#2a2b30 center/100% 100% no-repeat;border:1px solid var(--pl-edge)}
+.pl .ptx{min-width:0;display:grid;gap:2px}
+.pl b{font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl small{font-size:12.5px;line-height:1.4;color:var(--pl-sub);font-variant-numeric:tabular-nums}
+.pl .pm{flex:none;width:48px;border-radius:12px;font-size:20px;line-height:1}
+.pl .po:hover,.pl .pm:hover{background:rgba(127,127,140,.14)}
+.pl-empty{margin:0 0 12px;padding:18px 14px;text-align:center;border:1px dashed var(--pl-edge);border-radius:12px;color:var(--pl-sub);font-size:13.5px}
+#pdlg{width:min(380px,calc(100vw - 32px));box-sizing:border-box;padding:18px 16px 16px;border:1px solid #34363c;border-radius:16px;background:#151619;color:#f4f4f5;font:14px/1.45 system-ui,sans-serif}
+#pdlg::backdrop{background:rgba(0,0,0,.65)}
+#pdlg h2{margin:0 0 12px;font-family:'Archivo MSE',system-ui,sans-serif;font-weight:750;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+#pdlg p{margin:0;color:#b4b4bd}
+#pdlg label{display:block;margin-bottom:6px;font-size:13px}
+#pdlg input{box-sizing:border-box;width:100%;min-height:46px;padding:0 12px;border:1px solid #4a4d55;border-radius:10px;background:transparent;color:inherit;font:16px system-ui,sans-serif}
+#pdlg .pbt{display:grid;gap:8px;margin-top:14px}
+#pdlg .pbt.row{grid-auto-flow:column;grid-auto-columns:1fr}
+#pdlg button{min-height:46px;border:1px solid #34363c;border-radius:10px;background:transparent;color:inherit;font:600 15px system-ui,sans-serif;cursor:pointer}
+#pdlg button.pri{border:0;background:#2de3e8;color:#031a1c}
+#pdlg button.del{color:#ff8a80}
+#pdlg button.delgo{border:0;background:#c62828;color:#fff}
+html.cc-light #pdlg{background:#fff;color:#1b1d21;border-color:#c9ced6}
+html.cc-light #pdlg p{color:#4b5563}
+html.cc-light #pdlg button{border-color:#c9ced6}
+html.cc-light #pdlg button.del{color:#b3261e}
 </style></head><body><div class="w">
 <div class="hd"><button class="b" id="hm" title="Beranda" aria-label="Beranda">🏠</button><span class="hd-logo" title="Mantam Studio"></span><h1>Mantam Studio Editor</h1></div>
 <div class="hd"><button class="b" id="un" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button class="b" id="re" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button><select id="ff" title="Format ekspor"><option value="auto">Auto</option><option value="mp4">MP4</option><option value="webm">WebM</option></select><select id="q" title="Kualitas ekspor"><option value="4000000">Standar</option><option value="8000000">Tinggi</option><option value="2000000">Hemat</option><option value="1000000">Kecil</option><option value="auto">Otomatis (ikuti file asli)</option><option value="16000000">Maksimal</option></select><button class="b p" id="ex">Ekspor</button></div>
@@ -936,7 +970,7 @@ html.cc-light #xdlg{background:#fff;color:#1b1d21;border-color:#c9ced6;--ember:#
 <button id="hmore"><i>⋯</i>Lainnya</button>
 </div>
 <section id="m46" aria-label="Mulai proyek"><div class="fr"><button type="button" data-r="0" aria-label="Proyek baru 9:16, Reels, TikTok"><i style="--r:9/16" aria-hidden="true">+</i><b>9:16</b><small>Reels, TikTok</small></button><button type="button" data-r="2" aria-label="Proyek baru 1:1, Instagram"><i style="--r:1/1" aria-hidden="true">+</i><b>1:1</b><small>Instagram</small></button><button type="button" data-r="1" aria-label="Proyek baru 16:9, YouTube"><i style="--r:16/9" aria-hidden="true">+</i><b>16:9</b><small>YouTube</small></button></div><div class="hrow"><button class="np" id="hnew"><i>＋</i><b>Proyek Baru</b></button><button class="rc" id="hres"><i>▶</i><b>Lanjutkan</b></button></div><p class="tip">Atau seret video dan foto ke jendela ini.</p><div class="rl" aria-hidden="true"><span class="ph46"></span></div></section>
-<div class="hs">Proyek terakhir</div>
+<div class="hs">Proyek</div>
 <div class="th" id="hth"></div>
 <details class="hg"><summary>📖 Cara pakai singkat</summary>
 <ol>
@@ -961,13 +995,13 @@ html.cc-light #xdlg{background:#fff;color:#1b1d21;border-color:#c9ced6;--ember:#
 <button class="pc" data-p="auto"><span class="pi"><u style="width:40px;height:30px;border-style:dashed"></u></span><span><b>Otomatis</b><small>Mengikuti orientasi klip pertama</small></span></button>
 </div>
 <div class="hv" id="hv3">
-<h3>Draf</h3>
+<h3>Proyek</h3>
 <div id="hdr"></div>
 <button class="gb" id="hopen">📂 Buka file proyek (.json)</button>
-<div class="mu2">Draf tersimpan otomatis di browser ini. Saat melanjutkan, pilih ulang file video aslinya (klip foto/freeze dipulihkan otomatis).</div>
+<div class="mu2">Proyek tersimpan otomatis di browser ini. Menghapus data browser juga menghapusnya, jadi cadangkan proyek penting ke file .json dan simpan video aslinya.</div>
 </div>
 </div>
-<nav class="hn"><button data-v="hv1" class="on"><i>🏠</i>Beranda</button><button data-v="hv2"><i>📱</i>Preset</button><button data-v="hv3"><i>🗂</i>Draf</button></nav>
+<nav class="hn"><button data-v="hv1" class="on"><i>🏠</i>Beranda</button><button data-v="hv2"><i>📱</i>Preset</button><button data-v="hv3"><i>🗂</i>Proyek</button></nav>
 </div>
 <script async src="vendor/mp4-muxer.min.js" onerror="var s=document.createElement('script');s.async=1;s.src='https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/build/mp4-muxer.js';document.head.appendChild(s)"></script>
 <script>
@@ -3261,10 +3295,14 @@ $('#acm').onclick=menu;
 const IDX='mfidx';let gcT=0;
 const idx=async()=>{try{return(await kv('get',IDX))||[]}catch{return[]}};
 window.mfPut=async(name,size,file)=>{try{const k='mf:'+name+':'+size,L=await idx();if(!L.includes(k)){await kv('put',k,file);L.push(k);await kv('put',IDX,L)}}catch{}};
-async function gc(){if(Date.now()-gcT<4000)return;gcT=Date.now();try{const use=new Set([...segs,...aus].filter(q=>q&&!q.fz&&q.bytes).map(q=>'mf:'+q.name+':'+q.bytes)),L=await idx(),keep=[];
+async function gc(force){if(!force&&Date.now()-gcT<4000)return;gcT=Date.now();try{
+  // referensi seluruh proyek tersimpan; bila tidak bisa dibaca, jangan hapus apa pun
+  const refs=window.ccProjRefs?await ccProjRefs():[];if(!refs)return;const L=await idx(),keep=[];
+  const use=new Set([...refs,...[...segs,...aus,...((pend&&pend.segs)||[]),...((pend&&pend.aus)||[])].filter(q=>q&&!q.fz&&q.bytes).map(q=>'mf:'+q.name+':'+q.bytes)]);
   for(const k of L){if(use.has(k))keep.push(k);else{try{await kv('delete',k)}catch{}}}
   if(keep.length!==L.length)await kv('put',IDX,keep)}catch{}}
 if(typeof saveDraft==='function'){const o=saveDraft;saveDraft=async function(){const r=await o.apply(this,arguments);gc();return r}}
+window.ccGc=()=>gc(true);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
 })();
 </script>
@@ -3457,6 +3495,90 @@ d.addEventListener('cancel',e=>{if(run)e.preventDefault()});
 d.addEventListener('close',()=>{if(run&&!d.open)d.showModal()});
 d.addEventListener('keydown',e=>{e.stopPropagation();if(run&&e.key==='Escape')e.preventDefault()});
 window.ccExpUI={start,step,end};
+})();
+</script>
+<script id="cc-m48-daftar-proyek">
+// [m48] banyak proyek: tiap proyek punya slot sendiri di IndexedDB ('pj:<id>'), daftarnya di 'pjidx'.
+// Slot lama 'draft' tetap diisi (cadangan dan kompatibilitas).
+(()=>{
+if(typeof saveDraft!=='function'||typeof renderHome!=='function')return;
+const $=s=>document.querySelector(s),IX='pjidx';
+let items=[],cur_=null,ready=false,dead=false,opening=false,lastJ={},warned=false;
+const nid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const read=async()=>(await kv('get',IX))||[];
+const write=async L=>{L.sort((a,b)=>b.t-a.t);await kv('put',IX,L);items=L};
+const stamp=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function meta(id,j,t,old){const p=JSON.parse(j),all=[...(p.segs||[]),...(p.aus||[])],sz=R[p.ri||0]||R[0],first=(p.segs||[]).find(g=>g.th);
+  return{id,t,name:old&&old.name||'Proyek '+stamp(t),w:sz[0],h:sz[1],n:(p.segs||[]).length,d:(p.segs||[]).reduce((a,g)=>a+(g.out-g.in)/(g.sp||1),0),th:first?first.th:'',
+  m:[...new Set(all.filter(q=>!q.fz&&q.bytes).map(q=>'mf:'+q.name+':'+q.bytes))],bk:[...new Set([...all,...(p.ovl||[])].filter(q=>q.bk).map(q=>q.bk))]}}
+// semua operasi tulis diantrekan agar daftar tidak saling menimpa
+let chain=Promise.resolve();
+const queue=fn=>{const r=chain.then(fn);chain=r.catch(e=>{console.warn('proyek',e);if(!warned){warned=true;msg('Proyek tidak bisa disimpan (penyimpanan penuh atau diblokir). Simpan ke file .json.')}});return r};
+const upsert=async(id,j,t)=>{await kv('put','pj:'+id,j);const L=await read(),i=L.findIndex(x=>x.id===id),m=meta(id,j,t,L[i]);if(i<0)L.push(m);else L[i]=m;await write(L);warned=false;render()};
+const boot=queue(async()=>{
+  let L=await kv('get',IX),old=null;try{old=await kv('get','draft')}catch{}
+  if(!(old&&old.j))try{const x=localStorage.getItem('mse');if(x)old={j:x,t:+localStorage.getItem('mset')||Date.now()}}catch{}
+  const fresh=!L;L=L||[];await write(L);
+  // pindahkan draf lama (sekali), atau selamatkan draf yang lebih baru dari daftar (mis. dibuat tab versi lama)
+  if(old&&old.j){let ok=false;try{ok=JSON.parse(old.j).segs.length>0}catch{}
+    if(ok){let known=false;for(const x of L)if(await kv('get','pj:'+x.id)===old.j){known=true;break}
+      if(!known&&(fresh||!L.length||(old.t||0)>L[0].t+5000)){const id=nid();lastJ[id]=old.j;await upsert(id,old.j,old.t||Date.now())}}}
+  ready=true});
+boot.then(()=>render()).catch(()=>{dead=true});
+window.ccProjRefs=async()=>{if(dead)return null;try{await chain;if(!ready)return null;return(await read()).flatMap(x=>x.m||[])}catch{return null}};
+const inner=saveDraft;
+saveDraft=function(){if(!dead&&segs.length){try{const j=PJ();if(!cur_)cur_=nid();const id=cur_;if(lastJ[id]!==j){lastJ[id]=j;const t=Date.now();queue(()=>upsert(id,j,t)).catch(()=>{delete lastJ[id]})}}catch(e){console.warn(e)}}return inner.apply(this,arguments)};
+const flush=async()=>{clearTimeout(asv);asv=null;await saveDraft();await chain};
+// proyek baru dan impor file .json selalu mendapat slot baru
+const innerNew=newProject;
+newProject=function(){innerNew.apply(this,arguments);cur_=null;svJ=''};
+addEventListener('change',e=>{if(e.isTrusted&&e.target&&e.target.id==='fp'&&e.target.files.length){if(segs.length||pend)newProject();else{cur_=null;svJ=''}
+  // impor dari beranda langsung membuka editor (penangan lama kehilangan daftar file)
+  if($('#home').classList.contains('on'))setTimeout(()=>openEditor('t1'))}},true);
+async function openProj(id){if(opening||dead)return;try{if(exp)return}catch{}
+  if(id===cur_&&segs.length)return openEditor('t1');opening=true;
+  try{await boot;await flush();const j=await kv('get','pj:'+id),m=items.find(x=>x.id===id);if(!j||!m){msg('Proyek tidak ditemukan');return}
+    presetNext=null;newProject();cur_=id;lastJ[id]=j;DB.c=j;DB.t=m.t;await resumeDraft();
+    // membuka saja tidak mengubah urutan daftar
+    if(segs.length){lastJ[id]=PJ();svJ=lastJ[id]}}
+  catch(e){msg('Gagal membuka proyek: '+(e&&e.message||e))}finally{opening=false}}
+// slot 'draft' selalu menunjuk proyek terbaru yang masih ada
+async function syncDraft(){const m=items[0];if(!m){dropDraft();return}const j=await kv('get','pj:'+m.id);DB.c=j;DB.t=m.t;await kv('put','draft',{j,t:m.t})}
+const rename=(id,name)=>queue(async()=>{const L=await read(),m=L.find(x=>x.id===id);if(m){m.name=name;await write(L)}render()});
+async function duplicate(id){if(id===cur_)await flush();await queue(async()=>{const L=await read(),m=L.find(x=>x.id===id),j=await kv('get','pj:'+id);if(!m||!j)return;const c={...m,id:nid(),name:m.name+' (salinan)',t:Date.now()};await kv('put','pj:'+c.id,j);L.push(c);await write(L);lastJ[c.id]=j;await syncDraft();render()});msg('Proyek diduplikat')}
+async function remove(id){await boot;await chain;
+  if(id===cur_){clearTimeout(asv);asv=null;segs=[];aus=[];presetNext=null;newProject()}
+  await queue(async()=>{const L=await read(),m=L.find(x=>x.id===id);if(!m)return;const rest=L.filter(x=>x.id!==id);await write(rest);await kv('delete','pj:'+id);delete lastJ[id];
+    const used=new Set(rest.flatMap(x=>x.bk||[]));[...segs,...aus,...ovs].forEach(q=>q.bk&&used.add(q.bk));for(const b of m.bk||[])if(!used.has(b))await kv('delete','bk'+b);
+    await syncDraft();render()});
+  window.ccGc&&ccGc();msg('Proyek dihapus')}
+// ---------- dialog
+const dlg=document.createElement('dialog');dlg.id='pdlg';dlg.setAttribute('aria-labelledby','pdt');document.body.append(dlg);
+dlg.addEventListener('keydown',e=>e.stopPropagation());
+dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}});
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
+const btn=(text,cls,fn)=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
+function show(title,...kids){const h=el('h2',title);h.id='pdt';dlg.replaceChildren(h,...kids);if(!dlg.open)dlg.showModal()}
+const bar=(cls,...b)=>{const d=el('div','','pbt '+cls);d.append(...b);return d};
+function menu(m){show(m.name,bar('',btn('Ganti nama','',()=>askName(m)),btn('Duplikat','',()=>{dlg.close();duplicate(m.id)}),btn('Hapus','del',()=>askDel(m)),btn('Tutup','',()=>dlg.close())))}
+function askName(m){const f=el('form'),l=el('label','Nama proyek'),i=el('input');l.htmlFor=i.id='pname';i.maxLength=60;i.value=m.name;i.required=true;
+  const ok=el('button','Simpan nama','pri');ok.type='submit';f.append(l,i,bar('row',btn('Batal','',()=>dlg.close()),ok));
+  f.onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v)return i.focus();dlg.close();rename(m.id,v)};show('Ganti nama',f);i.focus();i.select()}
+function askDel(m){const keep=btn('Simpan proyek','',()=>dlg.close());show('Hapus "'+m.name+'"?',el('p','Proyek ini akan hilang permanen. Video di galeri Anda tidak ikut terhapus.'),bar('row',keep,btn('Hapus proyek','delgo',()=>{dlg.close();remove(m.id)})));keep.focus()}
+// ---------- daftar
+function list(){if(!items.length)return el('div','Belum ada proyek. Pilih ukuran video untuk mulai.','pl-empty');const ul=el('ul','','pl');
+  for(const m of items){const li=el('li'),o=btn('','po',()=>openProj(m.id)),th=el('span','','pth'),i=el('i'),k=64/Math.max(m.w,m.h);
+    i.style.width=Math.round(m.w*k)+'px';i.style.height=Math.round(m.h*k)+'px';if(/^data:image\//.test(m.th))i.style.backgroundImage='url("'+m.th+'")';th.append(i);
+    const tx=el('span','','ptx');tx.append(el('b',m.name),el('small',m.n+' klip, durasi '+fm2(m.d)),el('small','Diubah '+stamp(m.t)));o.append(th,tx);
+    const more=btn('⋯','pm',()=>menu(m));more.setAttribute('aria-label','Opsi proyek '+m.name);li.append(o,more);ul.append(li)}return ul}
+const innerHome=renderHome;
+function render(){if(!ready||dead)return;for(const s of['#hth','#hdr']){const h=$(s);if(h)h.replaceChildren(list())}const r=$('#hres');if(r)r.classList.toggle('off',!items.length&&!segs.length)}
+renderHome=function(){innerHome.apply(this,arguments);render()};
+const resume=()=>{if(segs.length)return openEditor('t1');if(dead){if(draft())resumeDraft();return}boot.then(()=>items[0]&&openProj(items[0].id))};
+$('#hres').onclick=resume;const r2=$('#rs2');if(r2)r2.onclick=resume;
+// simpan segera saat kembali ke beranda supaya daftar langsung terbaru
+const innerShow=showHome;showHome=function(){innerShow.apply(this,arguments);if(segs.length){clearTimeout(asv);asv=null;saveDraft()}};
+$('#hm').onclick=showHome;
 })();
 </script>
 </body></html>
